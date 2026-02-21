@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTESTAME SARAAA</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+            font-family: 'Arial Round', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #meme-img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            justify-content: center;
+            height: 50px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+        }
+
+        /* Clase para el éxito */
+        .hidden { display: none; }
+        
+        #success-msg {
+            font-size: 2.5rem;
+            color: #d63384;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <img id="meme-img" src="https://media.tenor.com/On7tT9C_hPUAAAAM/sad-cat-crying-cat.gif" alt="Gatito triste">
+        <h1 id="question">¿Contestame, Saraaa? <br> ¿Quieres ser mi nea?</h1>
+        
+        <div class="buttons">
+            <button id="yes-btn">SÍ</button>
+            <button id="no-btn">NO</button>
+        </div>
+    </div>
+
+    <div id="success-screen" class="hidden">
+        <img src="https://media.tenor.com/X5vN17G6v3AAAAAM/cat-vibe.gif" alt="Gato bailando">
+        <h1 id="success-msg">¡SABIA QUE DIRÍAS QUE SÍ, SARAAA! 😎🔥</h1>
+        <p>Ya me estabas asustando, nea...</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainContent = document.getElementById('main-content');
+        const successScreen = document.getElementById('success-screen');
+        const memeImg = document.getElementById('meme-img');
+        const question = document.getElementById('question');
+
+        const frasesNo = [
+            "¿Segura?",
+            "Sara, piénsalo bien...",
+            "¡No me ignores!",
+            "Voy a llorar...",
+            "Sara por favorrr",
+            "Ya pues, di que sí"
+        ];
+        
+        let clickCount = 0;
+
+        // Función para mover el botón NO
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            
+            // Cambiar imagen y texto para burlarse
+            if(clickCount < frasesNo.length) {
+                question.innerText = frasesNo[clickCount];
+                clickCount++;
+            }
+        });
+
+        // Al presionar SÍ
+        yesBtn.addEventListener('click', () => {
+            mainContent.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
